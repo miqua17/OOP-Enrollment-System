@@ -1,49 +1,75 @@
-package org.example.service;
+package org.example;
+import java.util.*;
 
-import org.example.Course;
-import org.example.Person;
-import org.example.Student;
 
-import java.util.ArrayList;
+import org.example.model.Course;
+import org.example.model.Instructor;
+import org.example.model.Student;
+import org.example.service.CourseRegistration;
+import org.example.service.InstructorRegistration;
+import org.example.service.StudentRegistration;
+
 
 public class Main {
     public static void main(String[] args) {
 
-        ArrayList<Person> persons = new ArrayList<>();
-
-        Student student = new Student();
-        student.setStudentID(10209302);
-        student.setStudentName("John Doe");
-        student.setStudentProgram("BSIT");
-
-        student.display();
+        StudentRegistration studentRegistration = new StudentRegistration();
 
 
+        //SAVE STUDENT
+        studentRegistration.saveStudent(new Student(1, "John Wick", "Infoman"));
+        studentRegistration.saveStudent(new Student(2, "Joe Mendoze", "BSIT"));
+        studentRegistration.saveStudent(new Student(3, "John Ray", "BSIT"));
 
-        Course course = new Course();
-        course.setCourseID(232028302);
-        course.setCourseName("Integrative Programming");
-        course.setCourseProgram("Information Technology");
+        //READ
+        studentRegistration.displayAllStudent();
 
-        course.display();
-
-        //create
-        Person p1 = new Person();
-        p1.setPersonName("Nigel Linatoc");
-        p1.setPersonAge(55);
-        persons.add(p1);
-
-        //read
-        System.out.println(persons.get(0).getPersonName());
-        System.out.println(persons.get(0).getPersonAge());
+        //UPDATE
+        studentRegistration.updateStudent(new Student(1,"Warrior", "BSIT"));
+        studentRegistration.updateStudent(new Student(1,"Warrior", "BSIT"));
 
 
-        //update
-        persons.get(0).setPersonAge(45);
-        System.out.println(persons.get(0).getPersonAge());
 
-        //Delete
-        persons.remove(0);
+        //DElETE
+        studentRegistration.delete(new Student(1, "Warrior", "BSIT"));
+
+        //**Instructor REGISTRATION**
+        InstructorRegistration instructorRegistration = new InstructorRegistration();
+
+        //SAVE INSTRUCTOR
+        instructorRegistration.saveInstructor(new Instructor(3, "John", "BSIT"));
+        instructorRegistration.saveInstructor(new Instructor(5, "John Wak", "Marketing"));
+
+
+        //READ
+        instructorRegistration.displayAllInstructor();
+
+        //UPDATE
+        instructorRegistration.updateInstructor(new Instructor(5,"Joe", "Comsci"));
+
+        //DElETE
+        instructorRegistration.delete(new Instructor(5, "Joe", "Comsci"));
+
+
+        //**COURSE REGISTRATION**
+        CourseRegistration courseRegistration = new CourseRegistration();
+
+        //CREATE
+        courseRegistration.saveCourse(new Course(1,"Intep", "BSIT"));
+
+        //READ
+        courseRegistration.displayAllCourse();
+
+        //UPDATE
+        courseRegistration.updateCourse(new Course(1, "Info", "BSIT"));
+
+        //DELETE
+        courseRegistration.deleteCourse(new Course(1, "Integ", "BSIT"));
+
+
+
+
+
 
 
 

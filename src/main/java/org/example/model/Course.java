@@ -1,58 +1,57 @@
-package org.example;
+package org.example.model;
 
 public class Course {
 
-    int courseID;
-    String courseName;
-    String program;
+    private int courseID;
+    private String courseName;
+    private String program;
 
-    public Course() {
+    public Course(){
 
     }
 
-    public Course(int courseID, String courseName, String program) {
+    public Course(int courseID, String courseName, String program){
         this.courseID = courseID;
         this.courseName = courseName;
         this.program = program;
-
     }
 
-    public int getCourseID() {
+    public int getCourseID(){
         return courseID;
-
     }
 
-    public void setCourseID(int courseID) {
-
+    public void setCourseID(int courseID){
         this.courseID = courseID;
     }
 
-    public String getCourseName() {
-
+    public String getCourseName(){
         return courseName;
     }
 
-    public void setCourseName(String courseName) {
+    public void setCourseName(String courseName){
         this.courseName = courseName;
-
     }
 
-    public String getCourseProgram() {
+    public String getProgram(){
         return program;
-
     }
 
-
-    public void setCourseProgram(String program) {
+    public void setProgram(String program){
         this.program = program;
-
     }
 
-    public void display() {
-        System.out.println("\norg.example.Course ID:" + getCourseID());
-        System.out.println("org.example.Course Name:" + getCourseName());
-        System.out.println("org.example.Course Program:" + getCourseProgram());
+    public void display(){
+        System.out.printf("Course ID: %s \n", getCourseID());
+        System.out.printf("Course Name: %s \n", getCourseName());
+        System.out.printf("Program: %s \n", getProgram());
+    }
 
-
+    @Override
+    public String toString() {
+        return "Course{" +
+                "courseID='" + courseID + '\'' +
+                ", courseName='" + courseName + '\'' +
+                ", program='" + program + '\'' +
+                '}';
     }
 }
