@@ -1,0 +1,37 @@
+package org.example.model;
+
+public class Instructor extends Person {
+
+        private String courses;
+
+
+        public Instructor(int ID, String name, String courses){
+            super(ID, name);
+            this.courses = courses;
+
+        }
+
+        public String getCourses(){
+            return courses;
+        }
+
+        public void setCourses(String courses){
+            this.courses = courses;
+        }
+
+        public void display(){
+            System.out.printf("Instructor ID: %s \n", getID());
+            System.out.printf("Instructor Name: %s \n", getName());
+            System.out.printf("Instructor Course: %s \n\n", getCourses());
+        }
+
+        @Override
+        public String toString() {
+            return "Instructor{" +
+                    "instructorID='" + getID() + '\'' +
+                    ", instructorName='" + getName() + '\'' +
+                    ", course='" + getCourses() + '\'' +
+                    '}';
+        }
+    }
+
