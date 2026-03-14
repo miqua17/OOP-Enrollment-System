@@ -1,6 +1,6 @@
 package org.example.model;
 
-public class Person {
+public abstract class Person {
 
 
     private int ID;
@@ -22,21 +22,26 @@ public class Person {
     public int getID(){
 
         return ID;
+
     }
 
     public void setID(int ID) {
 
         this.ID = ID;
+
     }
 
     public String getName(){
 
         return name;
+
     }
 
     public void setName(String name){
+
         this.name = name;
-    }
 
     }
+
+}
 
