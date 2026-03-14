@@ -4,6 +4,9 @@ public class Instructor extends Person {
 
         private String courses;
 
+       public Instructor () {
+
+        }
 
         public Instructor(int ID, String name, String courses){
             super(ID, name);
@@ -23,6 +26,11 @@ public class Instructor extends Person {
             System.out.printf("Instructor ID: %s \n", getID());
             System.out.printf("Instructor Name: %s \n", getName());
             System.out.printf("Instructor Course: %s \n\n", getCourses());
+        }
+
+
+        public void mainTask(){
+            System.out.println("I teach");
         }
 
         @Override

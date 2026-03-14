@@ -8,6 +8,7 @@ import org.example.model.Student;
 import org.example.service.CourseRegistration;
 import org.example.service.InstructorRegistration;
 import org.example.service.StudentRegistration;
+import org.example.service.TuitionFeePayment;
 
 
 public class Main {
@@ -65,6 +66,23 @@ public class Main {
 
         //DELETE
         courseRegistration.deleteCourse(new Course(1, "Integ", "BSIT"));
+
+        //Tuition
+        TuitionFeePayment tuition = new TuitionFeePayment();
+        tuition.calculateTuitionFee(1, 5);
+        tuition.makePayment(1000);
+        System.out.println(tuition);
+
+
+        //Abstract Student
+        Student student= new Student();
+        student.mainTask();
+
+        //Abstract Teacher
+        Instructor teacher = new Instructor();
+        teacher.mainTask();
+
+
 
 
 

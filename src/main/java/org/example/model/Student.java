@@ -4,12 +4,17 @@ public class Student extends Person {
 
     private String program;
 
+    public Student() {
 
+    }
     public Student(int ID, String name, String program){
         super(ID, name);
         this.program = program;
 
+
     }
+
+
 
     public String getProgram(){
         return program;
@@ -19,10 +24,16 @@ public class Student extends Person {
         this.program = program;
     }
 
+    public void mainTask() {
+        System.out.println("I study");
+
+    }
+
     public void display(){
         System.out.printf("Student ID: %s \n", getID());
         System.out.printf("Student Name: %s \n", getName());
         System.out.printf("Student Program: %s \n\n", getProgram());
+
     }
 
     @Override
@@ -33,4 +44,5 @@ public class Student extends Person {
                 ", program='" + program + '\'' +
                 '}';
     }
+
 }
