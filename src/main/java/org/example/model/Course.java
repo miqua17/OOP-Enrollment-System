@@ -6,41 +6,39 @@ public class Course {
     private String courseName;
     private String program;
 
-    public Course(){
+    public Course() {}
 
-    }
-
-    public Course(int courseID, String courseName, String program){
+    public Course(int courseID, String courseName, String program) {
         this.courseID = courseID;
         this.courseName = courseName;
         this.program = program;
     }
 
-    public int getCourseID(){
+    public int getCourseID() {
         return courseID;
     }
 
-    public void setCourseID(int courseID){
+    public void setCourseID(int courseID) {
         this.courseID = courseID;
     }
 
-    public String getCourseName(){
+    public String getCourseName() {
         return courseName;
     }
 
-    public void setCourseName(String courseName){
+    public void setCourseName(String courseName) {
         this.courseName = courseName;
     }
 
-    public String getProgram(){
+    public String getProgram() {
         return program;
     }
 
-    public void setProgram(String program){
+    public void setProgram(String program) {
         this.program = program;
     }
 
-    public void display(){
+    public void display() {
         System.out.printf("Course ID: %s \n", getCourseID());
         System.out.printf("Course Name: %s \n", getCourseName());
         System.out.printf("Program: %s \n", getProgram());
