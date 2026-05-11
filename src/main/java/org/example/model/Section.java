@@ -21,6 +21,9 @@ public class Section {
         this.enrolledStudents = new ArrayList<>();
     }
 
+    public Section(String s, int i) {
+    }
+
     public int getSectionID() {
         return sectionID;
     }
@@ -38,22 +41,27 @@ public class Section {
     }
 
     public int getMaxCapacity() {
+
         return maxCapacity;
     }
 
     public void setMaxCapacity(int maxCapacity) {
+
         this.maxCapacity = maxCapacity;
     }
 
     public Instructor getAssignedInstructor() {
+
         return assignedInstructor;
     }
 
     public void setAssignedInstructor(Instructor assignedInstructor) {
+
         this.assignedInstructor = assignedInstructor;
     }
 
     public ArrayList<Student> getEnrolledStudents() {
+
         return enrolledStudents;
     }
 

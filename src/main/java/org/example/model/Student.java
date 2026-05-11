@@ -13,6 +13,9 @@ public class Student extends Person {
         this.program = program;
     }
 
+    public Student(String number, String micoelo) {
+    }
+
     public String getProgram() {
         return program;
     }
