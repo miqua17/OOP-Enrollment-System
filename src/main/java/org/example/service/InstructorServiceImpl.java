@@ -10,6 +10,12 @@ public class InstructorServiceImpl implements IInstructorService {
 
     @Override
     public void addInstructor(Instructor instructor) {
+        for (Instructor inst : instructorList) {
+            if (inst.getID() == instructor.getID()) {
+                System.out.println("Error: Instructor ID " + instructor.getID() + " already exists.");
+                return;
+            }
+        }
         instructorList.add(instructor);
     }
 

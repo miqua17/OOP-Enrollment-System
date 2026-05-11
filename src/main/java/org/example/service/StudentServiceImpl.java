@@ -9,7 +9,14 @@ public class StudentServiceImpl implements IStudentService {
 
     @Override
     public void addStudent(Student student) {
+        for (Student s : studentList) {
+            if (s.getID() == student.getID()) {
+                System.out.println("CRITICAL ERROR: Student ID " + student.getID() + " already exists.");
+                return; // EXIT immediately
+            }
+        }
         studentList.add(student);
+        System.out.println("SUCCESS: Student added successfully!");
     }
 
     @Override

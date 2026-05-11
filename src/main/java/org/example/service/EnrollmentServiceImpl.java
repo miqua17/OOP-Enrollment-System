@@ -1,7 +1,6 @@
 package org.example.service;
 
 import org.example.model.Department;
-import org.example.model.Instructor;
 import org.example.model.Section;
 import org.example.model.Student;
 
@@ -9,20 +8,24 @@ public class EnrollmentServiceImpl implements IEnrollmentService {
 
     @Override
     public void enrollStudentInSection(Student student, Section section) throws SectionFullException {
-        if (section.getEnrolledStudents().size() >= section.getMaxCapacity()) {
 
-            throw new SectionFullException("Cannot enroll " + student.getName() +
-                    ". Section " + section.getSectionName() +
-                    " has reached its limit of " + section.getMaxCapacity() + ".");
+        for (Student s : section.getEnrolledStudents()) {
+            if (s.getID() == student.getID()) {
+                System.out.println("ERROR: Student is already enrolled in this section.");
+                return;
+            }
         }
 
 
-        section.getEnrolledStudents().add(student);
-        System.out.println("Student " + student.getName() + " enrolled in " +
-                section.getSectionName() + " successfully.");
-    }
+        if (section.getEnrolledStudents().size() >= section.getMaxCapacity()) {
+            throw new SectionFullException("Section " + section.getSectionName() + " is full.");
+        }
 
+        section.getEnrolledStudents().add(student);
+        System.out.println("SUCCESS: Enrolled " + student.getName() + " in " + section.getSectionName());
+    }
     @Override
     public void viewDepartmentHierarchy(Department department) {
+        // Implement hierarchy viewing logic here as per Phase 2
     }
 }
