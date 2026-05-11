@@ -7,7 +7,7 @@ import org.example.model.Student;
 import org.example.service.CourseServiceImpl;
 import org.example.service.IInstructorService;
 import org.example.service.IStudentService;
-import org.example.service.TuitionFeePayment;
+import org.example.service.ITuitionService;
 
 
 public class Main {
@@ -67,7 +67,7 @@ public class Main {
         courseRegistration.deleteCourse(new Course(1, "Integ", "BSIT"));
 
         //Tuition
-        TuitionFeePayment tuition = new TuitionFeePayment();
+        ITuitionService tuition = new ITuitionService();
         tuition.calculateTuitionFee(1, 5);
         tuition.makePayment(1000);
         System.out.println(tuition);
