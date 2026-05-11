@@ -1,42 +1,13 @@
 package org.example.service;
 
-import org.example.model.Course;
-import java.util.ArrayList;
+import org.example.model.Instructor;
+import org.example.model.Section;
 
-public class CourseServiceImpl implements ICourseService {
+public interface IInstructorService {
 
-    private ArrayList<Course> courseList = new ArrayList<>();
+    void addInstructor(Instructor instructor);
 
-    @Override
-    public void addCourse(Course course) {
-        courseList.add(course);
-    }
+    void assignInstructorToSection(Instructor instructor, Section section);
 
-    @Override
-    public void updateCourse(Course course) {
-        for (int i = 0; i < courseList.size(); i++) {
-            if (courseList.get(i).getCourseID() == course.getCourseID()) {
-                courseList.set(i, course);
-                return;
-            }
-        }
-        System.out.println("Course ID " + course.getCourseID() + " not found.");
-    }
-
-    @Override
-    public void removeCourse(int courseID) {
-        for (int i = 0; i < courseList.size(); i++) {
-            if (courseList.get(i).getCourseID() == courseID) {
-                courseList.remove(i);
-                System.out.println("Course deleted successfully.");
-                return;
-            }
-        }
-        System.out.println("Course ID " + courseID + " not found.");
-    }
-
-    @Override
-    public ArrayList<Course> getAllCourses() {
-        return courseList;
-    }
+    Instructor getInstructorDetails(int instructorID);
 }

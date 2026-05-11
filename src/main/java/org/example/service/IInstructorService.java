@@ -2,7 +2,7 @@ package org.example.service;
 import java.util.*;
 import org.example.model.Instructor;
 
-public class InstructorRegistration {
+public class IInstructorService {
     private ArrayList<Instructor> instructorList = new ArrayList();
     Scanner scan = new Scanner(System.in);
 

@@ -5,7 +5,7 @@ import org.example.model.Course;
 import org.example.model.Instructor;
 import org.example.model.Student;
 import org.example.service.CourseServiceImpl;
-import org.example.service.InstructorRegistration;
+import org.example.service.IInstructorService;
 import org.example.service.StudentRegistration;
 import org.example.service.TuitionFeePayment;
 
@@ -34,7 +34,7 @@ public class Main {
         studentRegistration.delete(new Student(1, "Warrior", "BSIT"));
 
         //**Instructor REGISTRATION**
-        InstructorRegistration instructorRegistration = new InstructorRegistration();
+        IInstructorService instructorRegistration = new IInstructorService();
 
         //SAVE INSTRUCTOR
         instructorRegistration.saveInstructor(new Instructor(3, "John", "BSIT"));
