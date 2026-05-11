@@ -2,141 +2,118 @@ package org.example;
 
 import org.example.model.*;
 import org.example.service.*;
-// Import your custom exception
-// import org.example.exception.SectionFullException;
+import java.util.Scanner;
 
 public class Main {
+    private static Scanner scanner = new Scanner(System.in);
+
+    // Initialize Services
+    private static final IStudentService studentService = new StudentServiceImpl();
+    private static IInstructorService instructorService = new InstructorServiceImpl();
+    private static final IEnrollmentService enrollmentService = new EnrollmentServiceImpl();
+    private static final ITuitionService tuitionService = new TuitionServiceImpl();
+
     public static void main(String[] args) {
+        boolean running = true;
 
-        // STUDENT
-        IStudentService studentService = new StudentServiceImpl();
+        System.out.println("=== SCHOOL MANAGEMENT SYSTEM ===");
 
-        // ADD
-        studentService.addStudent(new Student(1, "John Wick", "Infoman"));
-        studentService.addStudent(new Student(2, "Joe Mendoza", "BSIT"));
-        studentService.addStudent(new Student(3, "John Ray", "BSIT"));
+        while (running) {
+            System.out.println("\nMAIN MENU");
+            System.out.println("1. Student Management");
+            System.out.println("2. Enrollment & Department View");
+            System.out.println("3. Tuition & Payments");
+            System.out.println("4. Exit");
+            System.out.print("Select an option: ");
 
-        // READ
-        System.out.println("=== ALL STUDENTS ===");
-        for (Student s : studentService.getAllStudents()) {
-            s.display();
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
+
+            switch (choice) {
+                case 1:
+                    studentMenu();
+                    break;
+                case 2:
+                    enrollmentMenu();
+                    break;
+                case 3:
+                    tuitionMenu();
+                    break;
+                case 4:
+                    running = false;
+                    System.out.println("Exiting system...");
+                    break;
+                default:
+                    System.out.println("Invalid option. Try again.");
+            }
         }
+    }
 
-        // UPDATE
-        studentService.updateStudent(new Student(1, "Warrior", "BSIT"));
+    private static void studentMenu() {
+        System.out.println("\n--- STUDENT MANAGEMENT ---");
+        System.out.println("1. Add Student");
+        System.out.println("2. View All Students");
+        System.out.print("Option: ");
+        int choice = scanner.nextInt();
+        scanner.nextLine();
 
-        // REMOVE
-        studentService.removeStudent(1);
+        if (choice == 1) {
+            System.out.print("Enter ID: ");
+            int id = scanner.nextInt();
+            scanner.nextLine();
+            System.out.print("Enter Name: ");
+            String name = scanner.nextLine();
+            System.out.print("Enter Program: ");
+            String program = scanner.nextLine();
 
-        // ── INSTRUCTOR ───────────────────────────────────
-        InstructorServiceImpl instructorService = new InstructorServiceImpl();
-
-        // ADD
-        instructorService.addInstructor(new Instructor(3, "John", "BSIT"));
-        instructorService.addInstructor(new Instructor(5, "John Wak", "Marketing"));
-
-        // READ
-        System.out.println("=== ALL INSTRUCTORS ===");
-        for (Instructor inst : instructorService.getAllInstructors()) {
-            inst.display();
+            studentService.addStudent(new Student(id, name, program));
+            System.out.println("Student added successfully!");
+        } else {
+            for (Student s : studentService.getAllStudents()) {
+                s.display();
+            }
         }
+    }
 
-        // GET DETAILS
-        Instructor found = instructorService.getInstructorDetails(5);
-        if (found != null) {
-            System.out.println("Details: " + found);
-        }
+    private static void enrollmentMenu() {
+        // Pre-setup a Section for demo purposes
+        Section itSection = new Section(101, "BSIT-1A", 2);
 
-        // UPDATE
-        instructorService.updateInstructor(new Instructor(5, "Joe", "Comsci"));
+        System.out.println("\n--- ENROLLMENT ---");
+        System.out.println("Attempting to enroll a student in " + itSection.getSectionName() + " (Capacity: 2)");
 
-        // REMOVE
-        instructorService.removeInstructor(5);
+        System.out.print("Enter Student Name: ");
+        String name = scanner.nextLine();
+        Student tempStudent = new Student(999, name, "BSIT");
 
-        // COURSE
-        ICourseService courseService = new CourseServiceImpl();
-
-        // ADD
-        courseService.addCourse(new Course(1, "Integrative Programming", "BSIT"));
-
-        // READ
-        System.out.println("=== ALL COURSES ===");
-        for (Course c : courseService.getAllCourses()) {
-            c.display();
-        }
-
-        // UPDATE
-        courseService.updateCourse(new Course(1, "Information Management", "BSIT"));
-
-        // REMOVE
-        courseService.removeCourse(1);
-
-        // TUITION
-        ITuitionService tuitionService = new TuitionServiceImpl();
-
-        double total = tuitionService.calculateFee(6, 0.10);
-        System.out.println("Total Tuition Fee : " + total);
-
-        tuitionService.makePayment(3000);
-        System.out.println("Remaining Balance : " + tuitionService.getRemainingBalance());
-
-        // SECTION & DEPARTMENT (ENROLLMENT)
-        Section sec1 = new Section(1, "BSIT-1A", 30);
-        Section sec2 = new Section(2, "BSIT-1B", 2);   // capacity is 2
-
-        // Assign instructor to section
-        Instructor prof = new Instructor(10, "Prof. Santos", "Data Structures");
-        instructorService.assignInstructorToSection(prof, sec1);
-
-        // Build department
-        Department ccs = new Department(1, "College of Computer Studies");
-        ccs.getSections().add(sec1);
-        ccs.getSections().add(sec2);
-
-        // Enroll students
-        IEnrollmentService enrollmentService = new EnrollmentServiceImpl();
-
-        Student s1 = new Student(2, "Joe Mendoza", "BSIT");
-        Student s2 = new Student(3, "John Ray",    "BSIT");
-        Student s3 = new Student(4, "Maria Cruz",  "BSIT");
-
-        // ENROLLMENT WITH EXCEPTION HANDLING
+        // STAGE 6: SILENT OPERATOR - Handling the Checked Exception
         try {
-            System.out.println("Starting Enrollment Process");
-
-            // Should succeed (1/2)
-            enrollmentService.enrollStudentInSection(s1, sec2);
-            System.out.println("Success: " + s1.getName() + " enrolled in " + sec2.getSectionName());
-
-            // Should succeed (2/2)
-            enrollmentService.enrollStudentInSection(s2, sec2);
-            System.out.println("Success: " + s2.getName() + " enrolled in " + sec2.getSectionName());
-
-            // This should trigger the SectionFullException
-            enrollmentService.enrollStudentInSection(s3, sec2);
-            System.out.println("Success: " + s3.getName() + " enrolled.");
-
+            enrollmentService.enrollStudentInSection(tempStudent, itSection);
         } catch (SectionFullException e) {
-            System.out.println("ENROLLMENT ERROR: " + e.getMessage());
+            System.err.println("CRITICAL ERROR: " + e.getMessage());
         }
+    }
 
+    private static void tuitionMenu() {
+        System.out.println("\n--- TUITION ---");
+        System.out.print("Enter units to calculate: ");
+        int units = scanner.nextInt();
 
-        try {
-            enrollmentService.enrollStudentInSection(s1, sec1);
-            enrollmentService.enrollStudentInSection(s2, sec1);
-            System.out.println("Success: Students enrolled in " + sec1.getSectionName());
-        } catch (SectionFullException e) {
-            System.out.println(" ERROR: " + e.getMessage());
-        }
+        double total = tuitionService.calculateFee(units, 0.10); // 10% discount default
+        System.out.println("Total Tuition (10% Discount applied): " + total);
 
-        // View hierarchy
-        enrollmentService.viewDepartmentHierarchy(ccs);
+        System.out.print("Enter payment amount: ");
+        double payment = scanner.nextDouble();
+        tuitionService.makePayment(payment);
 
-        // ABSTRACT mainTask()
-        Student abstractStudent = new Student();
-        abstractStudent.mainTask();
+        System.out.println("Remaining Balance: " + tuitionService.getRemainingBalance());
+    }
 
-        Instructor abstractTeacher = new Instructor();
-        abstractTeacher.mainTask();
+    public static IInstructorService getInstructorService() {
+        return instructorService;
+    }
+
+    public static void setInstructorService(IInstructorService instructorService) {
+        Main.instructorService = instructorService;
     }
 }
