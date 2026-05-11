@@ -1,94 +1,118 @@
 package org.example;
 
-
-import org.example.model.Course;
-import org.example.model.Instructor;
-import org.example.model.Student;
-import org.example.service.CourseServiceImpl;
-import org.example.service.IInstructorService;
-import org.example.service.IStudentService;
-import org.example.service.ITuitionService;
-
+import org.example.model.*;
+import org.example.service.*;
 
 public class Main {
     public static void main(String[] args) {
 
-        IStudentService studentRegistration = new IStudentService();
+        // STUDENT
+        IStudentService studentService = new StudentServiceImpl();
 
+        // ADD
+        studentService.addStudent(new Student(1, "John Wick", "Infoman"));
+        studentService.addStudent(new Student(2, "Joe Mendoza", "BSIT"));
+        studentService.addStudent(new Student(3, "John Ray", "BSIT"));
 
-        //SAVE STUDENT
-        studentRegistration.saveStudent(new Student(1, "John Wick", "Infoman"));
-        studentRegistration.saveStudent(new Student(2, "Joe Mendoze", "BSIT"));
-        studentRegistration.saveStudent(new Student(3, "John Ray", "BSIT"));
+        // READ
+        System.out.println("=== ALL STUDENTS ===");
+        for (Student s : studentService.getAllStudents()) {
+            s.display();
+        }
 
-        //READ
-        studentRegistration.displayAllStudent();
+        // UPDATE
+        studentService.updateStudent(new Student(1, "Warrior", "BSIT"));
 
-        //UPDATE
-        studentRegistration.updateStudent(new Student(1,"Warrior", "BSIT"));
-        studentRegistration.updateStudent(new Student(1,"Warrior", "BSIT"));
+        // REMOVE
+        studentService.removeStudent(1);
 
+        // ── INSTRUCTOR ───────────────────────────────────
+        InstructorServiceImpl instructorService = new InstructorServiceImpl();
 
+        // ADD
+        instructorService.addInstructor(new Instructor(3, "John", "BSIT"));
+        instructorService.addInstructor(new Instructor(5, "John Wak", "Marketing"));
 
-        //DElETE
-        studentRegistration.delete(new Student(1, "Warrior", "BSIT"));
+        // READ
+        System.out.println("=== ALL INSTRUCTORS ===");
+        for (Instructor inst : instructorService.getAllInstructors()) {
+            inst.display();
+        }
 
-        //**Instructor REGISTRATION**
-        IInstructorService instructorRegistration = new IInstructorService();
+        // GET DETAILS
+        Instructor found = instructorService.getInstructorDetails(5);
+        if (found != null) {
+            System.out.println("Details: " + found);
+        }
 
-        //SAVE INSTRUCTOR
-        instructorRegistration.saveInstructor(new Instructor(3, "John", "BSIT"));
-        instructorRegistration.saveInstructor(new Instructor(5, "John Wak", "Marketing"));
+        // UPDATE
+        instructorService.updateInstructor(new Instructor(5, "Joe", "Comsci"));
 
+        // REMOVE
+        instructorService.removeInstructor(5);
 
-        //READ
-        instructorRegistration.displayAllInstructor();
+        // COURSE
+        ICourseService courseService = new CourseServiceImpl();
 
-        //UPDATE
-        instructorRegistration.updateInstructor(new Instructor(5,"Joe", "Comsci"));
+        // ADD
+        courseService.addCourse(new Course(1, "Integrative Programming", "BSIT"));
 
-        //DElETE
-        instructorRegistration.delete(new Instructor(5, "Joe", "Comsci"));
+        // READ
+        System.out.println("=== ALL COURSES ===");
+        for (Course c : courseService.getAllCourses()) {
+            c.display();
+        }
 
+        // UPDATE
+        courseService.updateCourse(new Course(1, "Information Management", "BSIT"));
 
-        //**COURSE REGISTRATION**
-        CourseServiceImpl courseRegistration = new CourseServiceImpl();
+        // REMOVE
+        courseService.removeCourse(1);
 
-        //CREATE
-        courseRegistration.saveCourse(new Course(1,"Intep", "BSIT"));
+        // TUITION
+        ITuitionService tuitionService = new TuitionServiceImpl();
 
-        //READ
-        courseRegistration.displayAllCourse();
+        double total = tuitionService.calculateFee(6, 0.10);
+        System.out.println("Total Tuition Fee : " + total);
 
-        //UPDATE
-        courseRegistration.updateCourse(new Course(1, "Info", "BSIT"));
+        tuitionService.makePayment(3000);
+        System.out.println("Remaining Balance : " + tuitionService.getRemainingBalance());
 
-        //DELETE
-        courseRegistration.deleteCourse(new Course(1, "Integ", "BSIT"));
+        // SECTION & DEPARTMENT (ENROLLMENT)
+        Section sec1 = new Section(1, "BSIT-1A", 30);
+        Section sec2 = new Section(2, "BSIT-1B", 2);   // small cap to demo full-section check
 
-        //Tuition
-        ITuitionService tuition = new ITuitionService();
-        tuition.calculateTuitionFee(1, 5);
-        tuition.makePayment(1000);
-        System.out.println(tuition);
+        // Assign instructor to section
+        Instructor prof = new Instructor(10, "Prof. Santos", "Data Structures");
+        instructorService.assignInstructorToSection(prof, sec1);
 
+        // Build department
+        Department ccs = new Department(1, "College of Computer Studies");
+        ccs.getSections().add(sec1);
+        ccs.getSections().add(sec2);
 
-        //Abstract Student
-        Student student= new Student();
-        student.mainTask();
+        // Enroll students
+        IEnrollmentService enrollmentService = new EnrollmentServiceImpl();
 
-        //Abstract Teacher
-        Instructor teacher = new Instructor();
-        teacher.mainTask();
+        Student s1 = new Student(2, "Joe Mendoza", "BSIT");
+        Student s2 = new Student(3, "John Ray",    "BSIT");
+        Student s3 = new Student(4, "Maria Cruz",  "BSIT");
 
+        enrollmentService.enrollStudentInSection(s1, sec2);   // OK  (1/2)
+        enrollmentService.enrollStudentInSection(s2, sec2);   // OK  (2/2)
+        enrollmentService.enrollStudentInSection(s3, sec2);   // FULL – should print error
 
+        enrollmentService.enrollStudentInSection(s1, sec1);
+        enrollmentService.enrollStudentInSection(s2, sec1);
 
+        // View hierarchy
+        enrollmentService.viewDepartmentHierarchy(ccs);
 
+        // ABSTRACT mainTask()
+        Student abstractStudent = new Student();
+        abstractStudent.mainTask();
 
-
-
-
-
-
+        Instructor abstractTeacher = new Instructor();
+        abstractTeacher.mainTask();
     }
 }
