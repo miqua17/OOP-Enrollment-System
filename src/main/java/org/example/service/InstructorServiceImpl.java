@@ -30,28 +30,29 @@ public class InstructorServiceImpl implements IInstructorService {
         return null;
     }
 
-    // Additional helpers kept from original InstructorRegistration logic
+    @Override
     public void updateInstructor(Instructor instructor) {
         for (int i = 0; i < instructorList.size(); i++) {
             if (instructorList.get(i).getID() == instructor.getID()) {
                 instructorList.set(i, instructor);
+                System.out.println("Instructor updated successfully.");
                 return;
             }
         }
         System.out.println("Instructor ID " + instructor.getID() + " not found.");
     }
 
+    @Override
     public void removeInstructor(int instructorID) {
-        for (int i = 0; i < instructorList.size(); i++) {
-            if (instructorList.get(i).getID() == instructorID) {
-                instructorList.remove(i);
-                System.out.println("Instructor deleted successfully.");
-                return;
-            }
+        boolean removed = instructorList.removeIf(inst -> inst.getID() == instructorID);
+        if (removed) {
+            System.out.println("Instructor deleted successfully.");
+        } else {
+            System.out.println("Instructor ID " + instructorID + " not found.");
         }
-        System.out.println("Instructor ID " + instructorID + " not found.");
     }
 
+    @Override
     public ArrayList<Instructor> getAllInstructors() {
         return instructorList;
     }

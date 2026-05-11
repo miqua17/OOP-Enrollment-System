@@ -1,42 +1,16 @@
 package org.example.service;
-import java.util.*;
+
 import org.example.model.Instructor;
+import org.example.model.Section;
+import java.util.ArrayList;
 
-public class IInstructorService {
-    private ArrayList<Instructor> instructorList = new ArrayList();
-    Scanner scan = new Scanner(System.in);
+public interface IInstructorService {
+    void addInstructor(Instructor instructor);
+    void assignInstructorToSection(Instructor instructor, Section section);
+    Instructor getInstructorDetails(int instructorID);
 
-    //CREATE
-    public void saveInstructor(Instructor instructor){
-        instructorList.add(instructor);
-    }
-
-    //READ
-    public void displayAllInstructor(){
-        System.out.println(instructorList);
-    }
-
-    //UPDATE
-    public void updateInstructor(Instructor instructor) {
-        for (int i = 0; i < instructorList.size(); i++){
-            if(instructorList.get(i).getID() == (instructor.getID())){
-                instructorList.set(i, instructor);
-                break;
-
-            }
-        }
-    }
-
-    //REMOVE
-    public String delete(Instructor instructor){
-        for(int i = 0; i < instructorList.size(); i++){
-            if(instructorList.get(i).getID() == (instructor.getID())){
-                instructorList.remove(i);
-                return "Deleted Successfully";
-
-            }
-        }
-        return "Error";
-    }
-
+    // Added to restore functionality while following Phase 1 rules
+    void updateInstructor(Instructor instructor);
+    void removeInstructor(int instructorID);
+    ArrayList<Instructor> getAllInstructors();
 }
