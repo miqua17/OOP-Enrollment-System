@@ -4,7 +4,7 @@ package org.example;
 import org.example.model.Course;
 import org.example.model.Instructor;
 import org.example.model.Student;
-import org.example.service.CourseRegistration;
+import org.example.service.CourseServiceImpl;
 import org.example.service.InstructorRegistration;
 import org.example.service.StudentRegistration;
 import org.example.service.TuitionFeePayment;
@@ -52,7 +52,7 @@ public class Main {
 
 
         //**COURSE REGISTRATION**
-        CourseRegistration courseRegistration = new CourseRegistration();
+        CourseServiceImpl courseRegistration = new CourseServiceImpl();
 
         //CREATE
         courseRegistration.saveCourse(new Course(1,"Intep", "BSIT"));
