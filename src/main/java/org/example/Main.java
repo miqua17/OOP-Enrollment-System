@@ -2,6 +2,8 @@ package org.example;
 
 import org.example.model.*;
 import org.example.service.*;
+// Import your custom exception
+// import org.example.exception.SectionFullException;
 
 public class Main {
     public static void main(String[] args) {
@@ -80,7 +82,7 @@ public class Main {
 
         // SECTION & DEPARTMENT (ENROLLMENT)
         Section sec1 = new Section(1, "BSIT-1A", 30);
-        Section sec2 = new Section(2, "BSIT-1B", 2);   // small cap to demo full-section check
+        Section sec2 = new Section(2, "BSIT-1B", 2);   // capacity is 2
 
         // Assign instructor to section
         Instructor prof = new Instructor(10, "Prof. Santos", "Data Structures");
@@ -98,12 +100,34 @@ public class Main {
         Student s2 = new Student(3, "John Ray",    "BSIT");
         Student s3 = new Student(4, "Maria Cruz",  "BSIT");
 
-        enrollmentService.enrollStudentInSection(s1, sec2);   // OK  (1/2)
-        enrollmentService.enrollStudentInSection(s2, sec2);   // OK  (2/2)
-        enrollmentService.enrollStudentInSection(s3, sec2);   // FULL – should print error
+        // ENROLLMENT WITH EXCEPTION HANDLING
+        try {
+            System.out.println("Starting Enrollment Process");
 
-        enrollmentService.enrollStudentInSection(s1, sec1);
-        enrollmentService.enrollStudentInSection(s2, sec1);
+            // Should succeed (1/2)
+            enrollmentService.enrollStudentInSection(s1, sec2);
+            System.out.println("Success: " + s1.getName() + " enrolled in " + sec2.getSectionName());
+
+            // Should succeed (2/2)
+            enrollmentService.enrollStudentInSection(s2, sec2);
+            System.out.println("Success: " + s2.getName() + " enrolled in " + sec2.getSectionName());
+
+            // This should trigger the SectionFullException
+            enrollmentService.enrollStudentInSection(s3, sec2);
+            System.out.println("Success: " + s3.getName() + " enrolled.");
+
+        } catch (SectionFullException e) {
+            System.out.println("ENROLLMENT ERROR: " + e.getMessage());
+        }
+
+
+        try {
+            enrollmentService.enrollStudentInSection(s1, sec1);
+            enrollmentService.enrollStudentInSection(s2, sec1);
+            System.out.println("Success: Students enrolled in " + sec1.getSectionName());
+        } catch (SectionFullException e) {
+            System.out.println(" ERROR: " + e.getMessage());
+        }
 
         // View hierarchy
         enrollmentService.viewDepartmentHierarchy(ccs);

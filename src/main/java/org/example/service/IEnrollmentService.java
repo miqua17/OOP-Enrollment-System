@@ -6,7 +6,7 @@ import org.example.model.Student;
 
 public interface IEnrollmentService {
 
-    void enrollStudentInSection(Student student, Section section);
+    void enrollStudentInSection(Student student, Section section) throws SectionFullException;
 
     void viewDepartmentHierarchy(Department department);
 }
