@@ -7,6 +7,7 @@ public class Student extends Person {
     public Student() {
 
     }
+<<<<<<< HEAD
 
     public Student(int ID, String name, String program) {
         super(ID, name);
@@ -33,6 +34,35 @@ public class Student extends Person {
     @Override
     public void mainTask() {
         System.out.println("I study");
+=======
+    public Student(int ID, String name, String program){
+        super(ID, name);
+        this.program = program;
+
+
+    }
+
+
+
+    public String getProgram(){
+        return program;
+    }
+
+    public void setProgram(String program){
+        this.program = program;
+    }
+
+    public void mainTask() {
+        System.out.println("I study");
+
+    }
+
+    public void display(){
+        System.out.printf("Student ID: %s \n", getID());
+        System.out.printf("Student Name: %s \n", getName());
+        System.out.printf("Student Program: %s \n\n", getProgram());
+
+>>>>>>> aeda6430de260965950a436c072238a10c545d7e
     }
 
     @Override
@@ -43,4 +73,9 @@ public class Student extends Person {
                 ", program='" + program + '\'' +
                 '}';
     }
+<<<<<<< HEAD
 }
+=======
+
+}
+>>>>>>> aeda6430de260965950a436c072238a10c545d7e
